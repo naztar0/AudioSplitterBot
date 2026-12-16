@@ -1,0 +1,55 @@
+# a project name of its own: by default both stacks would be named after this folder, and the dev
+# container would then start and attach to the production bot container instead of creating its own
+name: audio-splitter-bot-dev
+
+x-dev: &dev
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+  env_file:
+    - .env.development
+  environment:
+    # the local database below, instead of the one in .env.development
+    POSTGRESQL_HOST: db
+    POSTGRESQL_PORT: 5432
+    POSTGRESQL_USER: audio_splitter_bot
+    POSTGRESQL_PASSWORD: audio_splitter_bot
+    POSTGRESQL_DB: audio_splitter_bot
+    POSTGRESQL_SSLMODE: disable
+  volumes:
+    - .:/app
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+# the host ports come from the shell, e.g. APP_PORT=8001 DB_PORT=5433 make start ENV=dev
+services:
+  bot:
+    <<: *dev
+    ports:
+      - "${APP_PORT:-8000}:8000"
+
+  worker:
+    <<: *dev
+    command: [ "uv", "run", "python", "-m", "bot.daemons.worker" ]
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: audio_splitter_bot
+      POSTGRES_PASSWORD: audio_splitter_bot
+      POSTGRES_DB: audio_splitter_bot
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U audio_splitter_bot -d audio_splitter_bot" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

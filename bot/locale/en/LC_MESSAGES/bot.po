@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 21:44+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: bot/daemons/worker.py:47
+msgid "result_stem"
+msgstr "🎯 Only the chosen part"
+
+#: bot/daemons/worker.py:55
+msgid "result_no_stem"
+msgstr "🎶 Everything but the chosen part"
+
+#: bot/daemons/worker.py:86
+msgid "error_processing"
+msgstr "An error occurred while processing the file, please try sending it again"
+
+#: bot/handlers/language.py:13 bot/handlers/language.py:21
+msgid "select_language"
+msgstr "Select the bot language"
+
+#: bot/handlers/menu.py:11 bot/handlers/menu.py:16
+msgid "start_message"
+msgstr ""
+"👋 Hello! I split a song into the part you choose and everything else, for example into the vocals and the instrumental.\n"
+"\n"
+"Choose what to extract:"
+
+#: bot/handlers/menu.py:20
+msgid "help_message"
+msgstr ""
+"*Help*\n"
+"\n"
+"1. Choose what to extract in the menu (/start).\n"
+"2. Send the song as an audio file, up to {size} MB and {minutes} min.\n"
+"3. When it's ready, you get two files: the chosen part alone and the song without it.\n"
+"\n"
+"You can split up to {processes} songs at a time. /language changes the language of the bot."
+
+#: bot/handlers/track.py:23
+msgid "choose_level"
+msgstr "Choose the level of processing strength"
+
+#: bot/handlers/track.py:38
+msgid "send_audiofile"
+msgstr "Send me an audio file"
+
+#: bot/handlers/track.py:51
+msgid "file_too_big"
+msgstr "File is too big, max {size} MB"
+
+#: bot/handlers/track.py:54
+msgid "file_too_long"
+msgstr "File is too long, max {minutes} min"
+
+#: bot/handlers/track.py:57
+msgid "file_too_short"
+msgstr "File is too short, min {seconds} s"
+
+#: bot/handlers/track.py:62
+msgid "max_processes"
+msgstr "You can split up to {processes} songs at a time, wait for the current ones to finish"
+
+#: bot/handlers/track.py:69
+msgid "processing"
+msgstr "Your file is being processed, please wait"
+
+#: bot/utils/telegram.py:78
+msgid "btn_back_reply"
+msgstr "⬅️ Back"
+
+#: bot/utils/telegram.py:83
+msgid "btn_vocals"
+msgstr "🎤 Vocals"
+
+#: bot/utils/telegram.py:84
+msgid "btn_voice"
+msgstr "🗣 Voice & noise"
+
+#: bot/utils/telegram.py:85
+msgid "btn_drum"
+msgstr "🥁 Drum"
+
+#: bot/utils/telegram.py:86
+msgid "btn_bass"
+msgstr "🎸 Bass"
+
+#: bot/utils/telegram.py:87
+msgid "btn_electric_guitar"
+msgstr "⚡️ Electric guitar"
+
+#: bot/utils/telegram.py:88
+msgid "btn_acoustic_guitar"
+msgstr "🪕 Acoustic guitar"
+
+#: bot/utils/telegram.py:89
+msgid "btn_piano"
+msgstr "🎹 Piano"
+
+#: bot/utils/telegram.py:90
+msgid "btn_synthesizer"
+msgstr "🎛 Synthesizer"
+
+#: bot/utils/telegram.py:91
+msgid "btn_strings"
+msgstr "🎻 Strings"
+
+#: bot/utils/telegram.py:92
+msgid "btn_wind"
+msgstr "🎺 Wind"
+
+#: bot/utils/telegram.py:100
+msgid "btn_help"
+msgstr "❓ Help"
+
+#: bot/utils/telegram.py:103
+msgid "btn_language"
+msgstr "🌐 Language"
+
+#: bot/utils/telegram.py:109 bot/utils/telegram.py:121
+#: bot/utils/telegram.py:135
+msgid "btn_back"
+msgstr "‹ Back"
+
+#: bot/utils/telegram.py:125
+msgid "btn_level_low"
+msgstr "Low"
+
+#: bot/utils/telegram.py:126
+msgid "btn_level_middle"
+msgstr "Middle"
+
+#: bot/utils/telegram.py:127
+msgid "btn_level_high"
+msgstr "High"

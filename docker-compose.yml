@@ -1,0 +1,39 @@
+x-app: &app
+  image: audio-splitter-bot
+  build:
+    context: .
+    dockerfile: Dockerfile
+  # the database is external, POSTGRESQL_* in .env.production point at it; the ${...} values below come from the
+  # same file through "docker compose --env-file .env.production", which the Makefile passes
+  env_file:
+    - .env.production
+  extra_hosts:
+    # lets POSTGRESQL_HOST=host.docker.internal reach a database that runs on this host outside Docker
+    - "host.docker.internal:host-gateway"
+  restart: unless-stopped
+
+services:
+  bot:
+    <<: *app
+    ports:
+      # localhost only: nginx on the host proxies to it, and Docker-published ports bypass the host firewall
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+
+  # a single instance: on start it requeues the tracks that were being split, which would be another one's
+  worker:
+    <<: *app
+    command: [ "python", "-m", "bot.daemons.worker" ]
+
+  # PostgreSQL client tools for the external database (make db-backup / make db-shell), never started by "up"
+  pgtools:
+    image: postgres:18
+    profiles: [ "tools" ]
+    environment:
+      PGHOST: ${POSTGRESQL_HOST}
+      PGPORT: ${POSTGRESQL_PORT:-5432}
+      PGUSER: ${POSTGRESQL_USER}
+      PGPASSWORD: ${POSTGRESQL_PASSWORD}
+      PGDATABASE: ${POSTGRESQL_DB}
+      PGSSLMODE: ${POSTGRESQL_SSLMODE:-prefer}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

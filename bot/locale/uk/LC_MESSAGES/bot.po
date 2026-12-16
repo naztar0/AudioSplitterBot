@@ -1,0 +1,152 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 21:44+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: bot/daemons/worker.py:47
+msgid "result_stem"
+msgstr "🎯 Лише обрана частина"
+
+#: bot/daemons/worker.py:55
+msgid "result_no_stem"
+msgstr "🎶 Усе, крім обраної частини"
+
+#: bot/daemons/worker.py:86
+msgid "error_processing"
+msgstr "Під час обробки файлу виникла помилка, спробуйте надіслати його ще раз"
+
+#: bot/handlers/language.py:13 bot/handlers/language.py:21
+msgid "select_language"
+msgstr "Оберіть мову бота"
+
+#: bot/handlers/menu.py:11 bot/handlers/menu.py:16
+msgid "start_message"
+msgstr ""
+"👋 Привіт! Я розділяю пісню на обрану частину та все інше, наприклад на вокал і мінус.\n"
+"\n"
+"Оберіть, що виділити:"
+
+#: bot/handlers/menu.py:20
+msgid "help_message"
+msgstr ""
+"*Допомога*\n"
+"\n"
+"1. Оберіть у меню (/start), що виділити.\n"
+"2. Надішліть пісню аудіофайлом, до {size} МБ і {minutes} хв.\n"
+"3. Коли вона буде готова, надійдуть два файли: лише обрана частина та пісня без неї.\n"
+"\n"
+"Одночасно можна обробляти до {processes} пісень. /language змінює мову бота."
+
+#: bot/handlers/track.py:23
+msgid "choose_level"
+msgstr "Оберіть рівень інтенсивності обробки"
+
+#: bot/handlers/track.py:38
+msgid "send_audiofile"
+msgstr "Надішліть мені аудіофайл"
+
+#: bot/handlers/track.py:51
+msgid "file_too_big"
+msgstr "Файл занадто великий, максимум {size} МБ"
+
+#: bot/handlers/track.py:54
+msgid "file_too_long"
+msgstr "Файл занадто довгий, максимум {minutes} хв"
+
+#: bot/handlers/track.py:57
+msgid "file_too_short"
+msgstr "Файл занадто короткий, мінімум {seconds} сек"
+
+#: bot/handlers/track.py:62
+msgid "max_processes"
+msgstr "Одночасно можна обробляти до {processes} пісень, дочекайтеся завершення поточних"
+
+#: bot/handlers/track.py:69
+msgid "processing"
+msgstr "Ваш файл обробляється, будь ласка, зачекайте"
+
+#: bot/utils/telegram.py:78
+msgid "btn_back_reply"
+msgstr "⬅️ Назад"
+
+#: bot/utils/telegram.py:83
+msgid "btn_vocals"
+msgstr "🎤 Вокал"
+
+#: bot/utils/telegram.py:84
+msgid "btn_voice"
+msgstr "🗣 Голос і шум"
+
+#: bot/utils/telegram.py:85
+msgid "btn_drum"
+msgstr "🥁 Барабан"
+
+#: bot/utils/telegram.py:86
+msgid "btn_bass"
+msgstr "🎸 Бас"
+
+#: bot/utils/telegram.py:87
+msgid "btn_electric_guitar"
+msgstr "⚡️ Електрогітара"
+
+#: bot/utils/telegram.py:88
+msgid "btn_acoustic_guitar"
+msgstr "🪕 Акустична гітара"
+
+#: bot/utils/telegram.py:89
+msgid "btn_piano"
+msgstr "🎹 Піаніно"
+
+#: bot/utils/telegram.py:90
+msgid "btn_synthesizer"
+msgstr "🎛 Синтезатор"
+
+#: bot/utils/telegram.py:91
+msgid "btn_strings"
+msgstr "🎻 Струнні"
+
+#: bot/utils/telegram.py:92
+msgid "btn_wind"
+msgstr "🎺 Духові"
+
+#: bot/utils/telegram.py:100
+msgid "btn_help"
+msgstr "❓ Допомога"
+
+#: bot/utils/telegram.py:103
+msgid "btn_language"
+msgstr "🌐 Мова"
+
+#: bot/utils/telegram.py:109 bot/utils/telegram.py:121
+#: bot/utils/telegram.py:135
+msgid "btn_back"
+msgstr "‹ Назад"
+
+#: bot/utils/telegram.py:125
+msgid "btn_level_low"
+msgstr "Низький"
+
+#: bot/utils/telegram.py:126
+msgid "btn_level_middle"
+msgstr "Середній"
+
+#: bot/utils/telegram.py:127
+msgid "btn_level_high"
+msgstr "Високий"
