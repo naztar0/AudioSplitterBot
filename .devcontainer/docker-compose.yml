@@ -1,0 +1,12 @@
+services:
+  bot:
+    command: sleep infinity
+    environment:
+      DEBUG: "True"
+    # the project itself is mounted at /app by docker-compose.dev.yml (relative paths in this file
+    # resolve against the directory of the first compose file, the project root, not .devcontainer)
+    volumes:
+      - uv_cache:/root/.cache/uv
+
+volumes:
+  uv_cache:

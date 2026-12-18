@@ -1,0 +1,80 @@
+[project]
+name = "audio-splitter-bot"
+version = "0.1.0"
+description = "Splits songs into stems such as vocals, drums, bass or guitar with lalal.ai, without its one-minute limit."
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram[i18n]>=3.31.0,<4",
+    # for lalal.ai and capsolver.com (aiogram depends on it too)
+    "aiohttp>=3.12.0",
+    "django>=6.1.2,<7",
+    "babel>=2.18.0",
+    "envparse>=0.2.0",
+    "psycopg[binary]>=3.3.6",
+    "uvicorn[standard]>=0.54.0",
+    "whitenoise>=6.12.0",
+]
+
+[dependency-groups]
+dev = [
+    # model and field types for Pyrefly, which reads Django's types from these stubs
+    "django-stubs>=6.1.2",
+    "ruff>=0.17.2",
+    "pyrefly==1.4.0",
+]
+
+[tool.ruff]
+line-length = 120
+exclude = [
+    ".git",
+    "__pycache__",
+    "node_modules",
+    "venv",
+    ".venv",
+    "env",
+    "build",
+    "dist",
+    "migrations",
+    "static",
+    "media",
+]
+
+[tool.ruff.format]
+quote-style = "single"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN002",
+    "ANN003",
+    "ANN201",
+    "ANN202",
+    "ANN204",
+    "C901",
+    "COM812",
+    "D",
+    "DJ001",
+    "EXE002",
+    "FBT",
+    "PLR0911",
+    "PLR0912",
+    "PLR0913",
+    "Q000",
+    "RUF001",
+    "RUF012",
+    "TD",
+]
+
+[tool.ruff.lint.flake8-quotes]
+# the formatter's quote style, otherwise ruff warns that the default "double" conflicts with it
+inline-quotes = "single"
+
+[tool.ruff.lint.per-file-ignores]
+"app/test_settings.py" = ["S105"]  # fixed offline credentials
+"bot/tests/*.py" = ["PLR2004", "SLF001","PT009","PT027"]  # Django unittest assertions, test vectors and admin registry
+
+[tool.pyrefly]
+project-includes = ["**/*.py*", "**/*.ipynb"]
+python-platform = "linux"
+
