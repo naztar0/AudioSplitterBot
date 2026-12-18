@@ -13,16 +13,14 @@ x-app: &app
   restart: unless-stopped
 
 services:
+  worker:
+    <<: *app
+    command: ["python", "manage.py", "worker"]
   bot:
     <<: *app
     ports:
       # localhost only: nginx on the host proxies to it, and Docker-published ports bypass the host firewall
       - "127.0.0.1:${APP_PORT:-8000}:8000"
-
-  # a single instance: on start it requeues the tracks that were being split, which would be another one's
-  worker:
-    <<: *app
-    command: [ "python", "-m", "bot.daemons.worker" ]
 
   # PostgreSQL client tools for the external database (make db-backup / make db-shell), never started by "up"
   pgtools:

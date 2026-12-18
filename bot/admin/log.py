@@ -18,14 +18,9 @@ class LogAdmin(admin.ModelAdmin):
     search_fields = ['user__user_id']
     list_filter = ['type']
 
+    @admin.display(description=_('user_id'))
     def user_id_custom(self, obj: models.Log):
-        if obj.user:
-            return format_html(
-                '<a href="{}/user/?q={}">{}</a>', settings.ADMIN_PAGE, obj.user.user_id, obj.user.user_id
-            )
-        return '-'
-
-    user_id_custom.short_description = _('user_id')
+        return format_html('<a href="{}/user/?q={}">{}</a>', settings.ADMIN_PAGE, obj.user_id, obj.user_id)
 
     @override
     def has_add_permission(self, *args, **kwargs):

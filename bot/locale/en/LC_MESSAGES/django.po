@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-27 21:44+0000\n"
+"POT-Creation-Date: 2026-12-16 16:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,178 +17,194 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: bot/admin/__init__.py:13
+#: bot/admin/__init__.py:12
 msgid "admin_panel"
 msgstr "Admin panel"
 
-#: bot/admin/log.py:28 bot/admin/track.py:25
+#: bot/admin/log.py:21 bot/admin/track.py:21
 msgid "user_id"
 msgstr "User ID"
 
-#: bot/admin/user.py:24 bot/models/user.py:17
+#: bot/admin/user.py:19 bot/models/core.py:11
 msgid "@username"
 msgstr "@username"
 
-#: bot/admin/user.py:28
+#: bot/admin/user.py:27
 msgid "parameters"
 msgstr "Parameters"
 
-#: bot/models/enums.py:7
-msgid "log_command"
-msgstr "✳️ Command"
-
-#: bot/models/enums.py:8
-msgid "log_text"
-msgstr "🅰️ Text"
-
-#: bot/models/enums.py:9
-msgid "log_media"
-msgstr "🖼 Media"
-
-#: bot/models/enums.py:10
-msgid "log_reply_button"
-msgstr "⏹ Reply button"
-
-#: bot/models/enums.py:11
-msgid "log_inline_button"
-msgstr "⏺ Inline button"
-
-#: bot/models/enums.py:17
-msgid "stem_vocals"
-msgstr "Vocals"
-
-#: bot/models/enums.py:18
-msgid "stem_voice"
-msgstr "Voice & noise"
-
-#: bot/models/enums.py:19
-msgid "stem_drum"
-msgstr "Drum"
-
-#: bot/models/enums.py:20
-msgid "stem_bass"
-msgstr "Bass"
-
-#: bot/models/enums.py:21
-msgid "stem_electric_guitar"
-msgstr "Electric guitar"
-
-#: bot/models/enums.py:22
-msgid "stem_acoustic_guitar"
-msgstr "Acoustic guitar"
-
-#: bot/models/enums.py:23
-msgid "stem_piano"
-msgstr "Piano"
-
-#: bot/models/enums.py:24
-msgid "stem_synthesizer"
-msgstr "Synthesizer"
-
-#: bot/models/enums.py:25
-msgid "stem_strings"
-msgstr "Strings"
-
-#: bot/models/enums.py:26
-msgid "stem_wind"
-msgstr "Wind"
-
-#: bot/models/enums.py:30
-msgid "level_low"
-msgstr "Low"
-
-#: bot/models/enums.py:31
-msgid "level_middle"
-msgstr "Middle"
-
-#: bot/models/enums.py:32
-msgid "level_high"
-msgstr "High"
-
-#: bot/models/enums.py:36
-msgid "status_queued"
-msgstr "⏳ Queued"
-
-#: bot/models/enums.py:37
-msgid "status_processing"
-msgstr "⚙️ Processing"
-
-#: bot/models/enums.py:38
-msgid "status_done"
-msgstr "✅ Done"
-
-#: bot/models/enums.py:39
-msgid "status_failed"
-msgstr "❌ Failed"
-
-#: bot/models/log.py:9 bot/models/track.py:11 bot/models/user.py:15
+#: bot/models/core.py:9 bot/models/core.py:44 bot/models/tracks.py:41
 msgid "created_utc"
 msgstr "Created, UTC"
 
-#: bot/models/log.py:11
-msgid "type"
-msgstr "Type"
-
-#: bot/models/log.py:12
-msgid "content"
-msgstr "Content"
-
-#: bot/models/log.py:16
-msgid "log"
-msgstr "Log"
-
-#: bot/models/log.py:17
-msgid "logs"
-msgstr "Logs"
-
-#: bot/models/track.py:13
-msgid "title"
-msgstr "Title"
-
-#: bot/models/track.py:14
-msgid "stem"
-msgstr "Stem"
-
-#: bot/models/track.py:15
-msgid "level"
-msgstr "Level"
-
-#: bot/models/track.py:16
-msgid "status"
-msgstr "Status"
-
-#: bot/models/track.py:22
-msgid "track"
-msgstr "Track"
-
-#: bot/models/track.py:23
-msgid "tracks"
-msgstr "Tracks"
-
-#: bot/models/user.py:16
+#: bot/models/core.py:10
 msgid "id"
 msgstr "ID"
 
-#: bot/models/user.py:18
+#: bot/models/core.py:12
 msgid "first_name"
 msgstr "First name"
 
-#: bot/models/user.py:19
+#: bot/models/core.py:13
 msgid "last_name"
 msgstr "Last name"
 
-#: bot/models/user.py:20
+#: bot/models/core.py:14
 msgid "ban"
 msgstr "Ban"
 
-#: bot/models/user.py:23
+#: bot/models/core.py:15
 msgid "language"
 msgstr "Language"
 
-#: bot/models/user.py:31
+#: bot/models/core.py:22
 msgid "user"
 msgstr "User"
 
-#: bot/models/user.py:32
+#: bot/models/core.py:23
 msgid "users"
 msgstr "Users"
+
+#: bot/models/core.py:39
+msgid "log_command"
+msgstr "✳️ Command"
+
+#: bot/models/core.py:40
+msgid "log_inline_button"
+msgstr "⏺ Inline button"
+
+#: bot/models/core.py:41
+msgid "log_text"
+msgstr "🅰️ Text"
+
+#: bot/models/core.py:42
+msgid "log_media"
+msgstr "🖼 Media"
+
+#: bot/models/core.py:46
+msgid "type"
+msgstr "Type"
+
+#: bot/models/core.py:47
+msgid "content"
+msgstr "Content"
+
+#: bot/models/core.py:51
+msgid "log"
+msgstr "Log"
+
+#: bot/models/core.py:52
+msgid "logs"
+msgstr "Logs"
+
+#: bot/models/outbox.py:19
+msgid "delivery"
+msgstr "Delivery"
+
+#: bot/models/outbox.py:20
+msgid "deliveries"
+msgstr "Deliveries"
+
+#: bot/models/tracks.py:9
+msgid "stem_vocals"
+msgstr "Vocals"
+
+#: bot/models/tracks.py:10
+msgid "stem_voice"
+msgstr "Voice & noise"
+
+#: bot/models/tracks.py:11
+msgid "stem_drum"
+msgstr "Drum"
+
+#: bot/models/tracks.py:12
+msgid "stem_bass"
+msgstr "Bass"
+
+#: bot/models/tracks.py:13
+msgid "stem_guitar"
+msgstr "Guitar"
+
+#: bot/models/tracks.py:14
+msgid "stem_electric_guitar"
+msgstr "Electric guitar"
+
+#: bot/models/tracks.py:15
+msgid "stem_acoustic_guitar"
+msgstr "Acoustic guitar"
+
+#: bot/models/tracks.py:16
+msgid "stem_piano"
+msgstr "Piano"
+
+#: bot/models/tracks.py:17
+msgid "stem_synthesizer"
+msgstr "Synthesizer"
+
+#: bot/models/tracks.py:18
+msgid "stem_strings"
+msgstr "Strings"
+
+#: bot/models/tracks.py:19
+msgid "stem_wind"
+msgstr "Wind"
+
+#: bot/models/tracks.py:24
+msgid "level_low"
+msgstr "Low"
+
+#: bot/models/tracks.py:25
+msgid "level_middle"
+msgstr "Middle"
+
+#: bot/models/tracks.py:26
+msgid "level_high"
+msgstr "High"
+
+#: bot/models/tracks.py:30
+msgid "status_queued"
+msgstr "⏳ Queued"
+
+#: bot/models/tracks.py:31
+msgid "status_processing"
+msgstr "⚙️ Processing"
+
+#: bot/models/tracks.py:32
+msgid "status_done"
+msgstr "✅ Done"
+
+#: bot/models/tracks.py:33
+msgid "status_failed"
+msgstr "❌ Failed"
+
+#: bot/models/tracks.py:45
+msgid "title"
+msgstr "Title"
+
+#: bot/models/tracks.py:46
+msgid "stem"
+msgstr "Stem"
+
+#: bot/models/tracks.py:47
+msgid "level"
+msgstr "Level"
+
+#: bot/models/tracks.py:49
+msgid "dereverb"
+msgstr "De-Echo"
+
+#: bot/models/tracks.py:50
+msgid "status"
+msgstr "Status"
+
+#: bot/models/tracks.py:57
+msgid "attempts"
+msgstr "Attempts"
+
+#: bot/models/tracks.py:61
+msgid "track"
+msgstr "Track"
+
+#: bot/models/tracks.py:62
+msgid "tracks"
+msgstr "Tracks"

@@ -25,14 +25,13 @@ x-dev: &dev
 
 # the host ports come from the shell, e.g. APP_PORT=8001 DB_PORT=5433 make start ENV=dev
 services:
+  worker:
+    <<: *dev
+    command: ["sh", "-ec", "python manage.py botmessages --verify && exec python manage.py worker"]
   bot:
     <<: *dev
     ports:
-      - "${APP_PORT:-8000}:8000"
-
-  worker:
-    <<: *dev
-    command: [ "uv", "run", "python", "-m", "bot.daemons.worker" ]
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
 
   db:
     image: postgres:18
@@ -44,7 +43,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U audio_splitter_bot -d audio_splitter_bot" ]
       interval: 5s

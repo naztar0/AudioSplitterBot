@@ -1,0 +1,27 @@
+name: Check bot
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '15 5 1 * *'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Check committed lock
+        run: uv lock --check
+      - name: Exercise dependency updates monthly on an ephemeral runner
+        if: github.event_name == 'schedule'
+        run: uv lock --upgrade
+      - name: Run isolated checks
+        run: |
+          docker compose --env-file .env.example -f docker-compose.check.yml build check
+          docker compose --env-file .env.example -f docker-compose.check.yml up -d --wait db
+          docker compose --env-file .env.example -f docker-compose.check.yml run --rm --no-deps check python checks.py
+      - name: Tear down
+        if: always()
+        run: docker compose --env-file .env.example -f docker-compose.check.yml down -v

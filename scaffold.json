@@ -1,0 +1,13 @@
+{
+  "scaffold": "telegram-bot-scaffold-v2",
+  "version": "2.0.0",
+  "slug": "audio-splitter-bot",
+  "languages": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "addons": [
+    "worker"
+  ]
+}

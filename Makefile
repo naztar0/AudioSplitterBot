@@ -68,9 +68,10 @@ set-webhook:
 DEV_EXEC = docker compose -f docker-compose.dev.yml exec -T bot
 
 create-translations:
-	@$(DEV_EXEC) python manage.py makemessages -l en -l ru -l uk
+	@$(DEV_EXEC) python manage.py botmessages
 
 compile-translations:
+	@$(DEV_EXEC) python manage.py botmessages --verify
 	@$(DEV_EXEC) python manage.py compilemessages --ignore=.venv --ignore=venv
 
 # Clean up Python cache files

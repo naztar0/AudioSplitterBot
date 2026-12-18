@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY pyproject.toml uv.lock ./
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev
+    uv sync --locked --no-dev
 
 COPY . .
 
@@ -54,4 +54,4 @@ ENV DJANGO_SETTINGS_MODULE=app.settings
 
 CMD ["uvicorn", "app.asgi:application", \
     "--host", "0.0.0.0", "--port", "8000", "--workers", "4", \
-    "--proxy-headers", "--forwarded-allow-ips", "*"]
+    "--lifespan", "on", "--proxy-headers", "--forwarded-allow-ips", "*"]

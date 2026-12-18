@@ -1,16 +1,11 @@
 # Copyright (c) 2026 Nazar Taran
 import asyncio
-import sys
 from typing import override
 
 from django.conf import settings
-from django.core.management.base import BaseCommand, CommandParser
+from django.core.management.base import BaseCommand, CommandError, CommandParser
 
-from bot import (
-    bot,
-    dp,
-    handlers,  # noqa: F401  # registers the handlers on the router
-)
+from bot.runtime import build_dispatcher, make_bot, translations, validate_webhook
 
 
 class Command(BaseCommand):
@@ -20,21 +15,22 @@ class Command(BaseCommand):
 
     @override
     def handle(self, *args, **options):
-        # a single event loop for all calls: the bot session is bound to the loop it was created in
         asyncio.run(self.start(options['lp']))
 
-    @staticmethod
-    async def start(lp: bool) -> None:
-        # aiogram 3 has no skip_updates, pending updates are dropped here instead
-        await bot.delete_webhook(drop_pending_updates=lp)
-        if lp:
-            await dp.start_polling(bot)
-        else:
-            # allowed_updates: some update types (chat_member...) are not delivered unless requested explicitly
+    async def start(self, polling: bool) -> None:
+        dp = build_dispatcher(translations())
+        async with make_bot() as bot:
+            if polling:
+                await bot.delete_webhook(drop_pending_updates=False)
+                await dp.start_polling(bot, close_bot_session=False, handle_as_tasks=False)
+                return
+            validate_webhook()
+            if settings.WEBHOOK_DOMAIN in ('', 'localhost', 'example.com'):
+                msg = 'Configure WEBHOOK_DOMAIN for registration'
+                raise CommandError(msg)
             await bot.set_webhook(
                 settings.WEBHOOK_URL,
                 secret_token=settings.WEBHOOK_SECRET,
                 allowed_updates=dp.resolve_used_update_types(),
             )
-            sys.stdout.write(f'{await bot.get_webhook_info()}\n')
-            await bot.session.close()
+            self.stdout.write('Webhook registered')

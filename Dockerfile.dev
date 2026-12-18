@@ -23,10 +23,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 COPY pyproject.toml uv.lock* ./
 
-RUN uv sync --dev
+RUN uv sync --locked --dev
 
 EXPOSE 8000
 
 # *.mo: Django and aiogram load the translations once per process, so compiled ones reload the server like code does
-CMD ["uv", "run", "uvicorn", "app.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--reload", \
-    "--reload-include", "*.mo"]
+CMD ["sh", "-ec", "python manage.py botmessages --verify && python manage.py compilemessages --ignore=.venv && exec uvicorn app.asgi:application --host 0.0.0.0 --port 8000 --reload --reload-include '*.mo'"]

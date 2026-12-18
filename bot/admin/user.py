@@ -16,12 +16,11 @@ class UserAdmin(admin.ModelAdmin):
     date_hierarchy = 'created'
     list_per_page = 25
 
+    @admin.display(description=_('@username'))
     def username_custom(self, obj: models.User):
         if obj.username:
             return format_html('<a href="tg://resolve?domain={}">@{}</a>', obj.username, obj.username)
         return '-'
-
-    username_custom.short_description = _('@username')
 
     fieldsets = [
         (
@@ -43,10 +42,6 @@ class UserAdmin(admin.ModelAdmin):
     @override
     def has_add_permission(self, *args, **kwargs):
         return False
-
-    @override
-    def has_change_permission(self, *args, **kwargs):
-        return True
 
     @override
     def has_delete_permission(self, *args, **kwargs):

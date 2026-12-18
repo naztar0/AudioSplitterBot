@@ -1,8 +1,9 @@
 # Copyright (c) 2026 Nazar Taran
 from pathlib import Path
 
-from django.utils.translation import gettext_lazy as _
 from envparse import env
+
+from .languages import LANGUAGE_NAMES
 
 # the settings come from the environment: docker compose loads .env.production or .env.development into it
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -11,15 +12,22 @@ SECRET_KEY = env.str('SECRET_KEY')
 DEBUG = env.bool('DEBUG', default=False)
 LOG_LEVEL = env.str('LOG_LEVEL', default='DEBUG' if DEBUG else 'WARNING')
 
-TG_TOKEN = env.str('TG_TOKEN')
-TG_USERNAME = env.str('TG_USERNAME')
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'loggers': {name: {'handlers': ['console'], 'level': LOG_LEVEL, 'propagate': False} for name in ('bot', 'aiogram')},
+}
 
-WEBHOOK_DOMAIN = env.str('WEBHOOK_DOMAIN', default='example.com')
+TG_TOKEN = env.str('TG_TOKEN', default='')
+TG_USERNAME = env.str('TG_USERNAME', default='')
+
+WEBHOOK_DOMAIN = env.str('WEBHOOK_DOMAIN', default='example.com') or 'localhost'
 WEBHOOK_BASE_PATH = env.str('WEBHOOK_BASE_PATH', default='webhook')
 # a dedicated secret (A-Z, a-z, 0-9, _ and - only): Telegram sends it back in the
 # X-Telegram-Bot-Api-Secret-Token header, so SECRET_KEY never leaks into URLs and access logs
-WEBHOOK_SECRET = env.str('WEBHOOK_SECRET')
-WEBHOOK_PATH = f'{WEBHOOK_BASE_PATH}/{WEBHOOK_SECRET}'
+WEBHOOK_SECRET = env.str('WEBHOOK_SECRET', default='')
+WEBHOOK_PATH = WEBHOOK_BASE_PATH.strip('/')
 WEBHOOK_URL = f'https://{WEBHOOK_DOMAIN}/{WEBHOOK_PATH}'
 # with a trailing slash; an unguessable path keeps scanners away from the admin login page
 ADMIN_PATH = env.str('ADMIN_PATH', default='admin/')
@@ -33,9 +41,9 @@ POSTGRESQL_DB = env.str('POSTGRESQL_DB', default='')
 # libpq sslmode: prefer (TLS when the server offers it), require, verify-full...
 POSTGRESQL_SSLMODE = env.str('POSTGRESQL_SSLMODE', default='prefer')
 
-BOT_ADMINS = env.list('BOT_ADMINS', default=[])
+BOT_ADMINS = [int(x) for x in env.str('BOT_ADMINS', default='').split(',') if x.strip()]
 DEVS = BOT_ADMINS[:1]
-# tracebacks go to this chat (and to its forum topic, when the thread ID is set) instead of DEVS[0]
+# incident summaries go to this chat (and to its forum topic, when the thread ID is set) instead of DEVS[0]
 ERRORS_CHAT_ID = env.int('ERRORS_CHAT_ID', default=0)
 ERRORS_CHAT_THREAD_ID = env.int('ERRORS_CHAT_THREAD_ID', default=0)
 
@@ -51,6 +59,9 @@ SERVICE_TURNSTILE_URL = env.str('SERVICE_TURNSTILE_URL', default='https://www.la
 # the public site key of the captcha on lalal.ai's page, not a secret
 SERVICE_TURNSTILE_TOKEN = env.str('SERVICE_TURNSTILE_TOKEN', default='0x4AAAAAAAenW2l_Pl_5R69W')
 
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
 ALLOWED_HOSTS = [WEBHOOK_DOMAIN, '127.0.0.1', 'localhost']
 CSRF_TRUSTED_ORIGINS = [f'https://{WEBHOOK_DOMAIN}']
 
@@ -64,13 +75,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django.contrib.sites',
     'django.contrib.humanize',
-    'admin_reorder',
     'bot',
 ]
 
-SITE_ID = 1
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -81,7 +89,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'admin_reorder.middleware.ModelAdminReorder',
 ]
 
 ROOT_URLCONF = 'app.urls'
@@ -104,10 +111,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'app.wsgi.application'
 
-# connect directly (or through a session-mode pooler): the webhook's per-chat lock is a session-level advisory
-# lock, which transaction-mode poolers (PgBouncer, the "pooled" URLs of managed databases) break
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -146,7 +150,9 @@ CACHES = {
     }
 }
 
-LANGUAGE_CODE = 'en-us'
+
+LANGUAGE_CODE = 'en'
+LANGUAGES = list(LANGUAGE_NAMES.items())
 
 TIME_ZONE = 'UTC'
 
@@ -162,18 +168,3 @@ STATICFILES_DIRS = (BASE_DIR / 'staticfiles',)
 # the app serves its static files itself (admin, files in staticfiles/), straight from the app
 # and STATICFILES_DIRS directories, so the container needs no collectstatic step and no shared volume
 WHITENOISE_USE_FINDERS = True
-
-LOCALE_PATHS = (BASE_DIR / 'locale',)
-
-
-ADMIN_REORDER = [
-    {
-        'app': 'bot',
-        'label': _('a_info'),
-        'models': [
-            {'label': _('a_users'), 'model': 'bot.User'},
-            {'label': _('a_tracks'), 'model': 'bot.Track'},
-            {'label': _('a_logs'), 'model': 'bot.Log'},
-        ],
-    },
-]
