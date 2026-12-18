@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: checks
+      POSTGRES_DB: checks
+      POSTGRES_PASSWORD: local-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U checks -d checks"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  check:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+    environment:
+      DJANGO_SETTINGS_MODULE: app.test_settings
+      TEST_POSTGRES: "1"
+      POSTGRESQL_HOST: db
+      POSTGRESQL_USER: checks
+      POSTGRESQL_DB: checks
+      POSTGRESQL_PASSWORD: local-only
+      POSTGRESQL_SSLMODE: disable
+    depends_on:
+      db:
+        condition: service_healthy
+networks:
+  default:
+    internal: true

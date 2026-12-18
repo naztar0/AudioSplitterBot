@@ -1,0 +1,18 @@
+# Allow-list: the build context gets only what the image needs, so secrets (.env.*), local dumps
+# and backups can't end up in an image layer
+*
+
+!app/
+!bot/
+!locale/
+!staticfiles/
+!templates/
+!manage.py
+!pyproject.toml
+!uv.lock
+!.python-version
+!static/.gitignore
+
+**/__pycache__/
+**/*.py[cod]
+**/*.mo
